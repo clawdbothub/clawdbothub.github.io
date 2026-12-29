@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Agent permission planner: see the risks first</title>
+<meta name="description" content="Tick what a personal AI agent may access. See plain risks, combinations that are dangerous together, and a checklist to copy.">
+<link rel="canonical" href="https://clawdbothub.github.io/">
+<meta property="og:title" content="Agent permission planner">
+<meta property="og:description" content="Tick what a personal AI agent may access. See plain risks, combinations that are dangerous together, and a checklist to copy.">
+<meta property="og:url" content="https://clawdbothub.github.io/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%232e3a1f'/%3E%3Cpath d='M7 17l6 6 12-14' fill='none' stroke='%23fff' stroke-width='4'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><h1>Agent permission planner</h1><p>Tick what you'd let a personal AI agent do. You'll see what could go wrong before you connect anything.</p></header>
+<main>
+<form id="form" aria-label="Permissions"><div id="areas"></div><fieldset class="safe"><legend>Safeguards you'll have in place</legend><div id="safe"></div></fieldset><button type="button" id="clear">Untick everything</button></form>
+<section id="review" aria-label="Review">
+<div class="stamp" id="stamp" role="status"></div>
+<div id="findings"></div>
+<div id="todo"><div class="line"><h2>Before you switch it on</h2><button type="button" id="copy">Copy plan and checklist</button></div><ol id="list"></ol></div>
+</section>
+</main>
+<section class="how"><h2>How the rating works</h2>
+<p>Fixed rules look at each permission and at pairs or groups of them. The overall rating is the highest single risk. A safeguard lowers a risk by one level at most and never removes it, because approvals get clicked by habit and lists have gaps.</p>
+<p>The most serious pattern is private data, text from strangers and a way to send data out, all in one agent. Hidden instructions in the text can then turn the agent against you.</p>
+<p>This covers common risks only. It can't see how your agent is built, and a low rating doesn't mean that it's safe.</p>
+</section>
+<footer><p>Independent project, unaffiliated with any agent product. Your choices stay in this browser. Open source under MIT. <a href="https://github.com/clawdbothub/clawdbothub.github.io">Code and issues on GitHub</a></p></footer>
+<script type="module" src="app.js"></script>
+</body>
+</html>
