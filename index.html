@@ -11,8 +11,16 @@
 <meta property="og:url" content="https://clawdbothub.github.io/">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%232e3a1f'/%3E%3Cpath d='M7 17l6 6 12-14' fill='none' stroke='%23fff' stroke-width='4'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="guide.css">
+<script src="guide.js" defer></script>
 </head>
 <body>
+<!-- guide:bar -->
+<div class="gd-bar" role="navigation" aria-label="About this site">
+<p><strong>clawdbothub</strong> <span>See what could go wrong before you give an AI agent access to anything.</span></p>
+<div><button type="button" data-goto="gd-what">What it is</button><button type="button" data-goto="gd-how">How it works</button><button type="button" data-goto="gd-examples">Examples</button><button type="button" data-goto="gd-questions">Questions</button><a href="https://github.com/clawdbothub/clawdbothub.github.io">GitHub</a></div>
+</div>
+<!-- /guide:bar -->
 <header><h1>Agent permission planner</h1><p>Tick what you'd let a personal AI agent do. You'll see what could go wrong before you connect anything.</p></header>
 <main>
 <form id="form" aria-label="Permissions"><div id="areas"></div><fieldset class="safe"><legend>Safeguards you'll have in place</legend><div id="safe"></div></fieldset><button type="button" id="clear">Untick everything</button></form>
@@ -27,6 +35,32 @@
 <p>The most serious pattern is private data, text from strangers and a way to send data out, all in one agent. Hidden instructions in the text can then turn the agent against you.</p>
 <p>This covers common risks only. It can't see how your agent is built, and a low rating doesn't mean that it's safe.</p>
 </section>
+<!-- guide -->
+<div class="gd" role="region" aria-label="Guide">
+<div class="gd-sec" id="gd-what" tabindex="-1"><h2>What is agent permission planning?</h2><div>
+<p class="gd-lead">A personal AI agent becomes useful when you connect it to things: your files, your mail, your browser, maybe your bank. Each connection also adds a way for something to go wrong. The hard part is that two harmless permissions can be risky together.</p>
+<p>Tick what you plan to allow and this page explains the risks in plain words. Its main concern is one mix: access to private data, text written by strangers and a way to send things out. With all three, a hidden instruction on a web page could make the agent leak your files.</p>
+<h3>Who it’s for</h3>
+<ul><li>People setting up a personal agent at home</li><li>Teams writing rules for agent use</li><li>Anyone asked “is it safe to connect my email?”</li></ul></div></div>
+<div class="gd-sec" id="gd-how" tabindex="-1"><h2>How it works</h2>
+<ol><li><h3>Tick the access</h3><p>Choose from files, shell, mail, browser, money and messaging.</p></li>
+<li><h3>Read the risks</h3><p>Dangerous combinations come first, with the permissions that cause them.</p></li>
+<li><h3>Add safeguards</h3><p>Tick protections such as asking before sending. Each risk drops by one level at most.</p></li>
+<li><h3>Copy the checklist</h3><p>It lists what to do before you switch the agent on, based on your choices.</p></li></ol></div>
+<div class="gd-sec" id="gd-examples" tabindex="-1"><h2>Examples</h2><div class="gd-exs">
+<div class="gd-ex"><h3>Two ordinary permissions</h3><p class="gd-l">You enter</p><pre tabindex="0">Read all your files
+Open public web pages</pre><p class="gd-l">You get</p><pre class="gd-out" tabindex="0">Severe risk
+Private data, untrusted text and a way out</pre><p>Opening a link can carry data out inside the address, so browsing counts as a way to send.</p></div>
+<div class="gd-ex"><h3>The same job with less access</h3><p class="gd-l">You enter</p><pre tabindex="0">Read one folder you choose</pre><p class="gd-l">You get</p><pre class="gd-out" tabindex="0">Low risk, no findings</pre><p>Giving access to one folder often does the job just as well.</p></div></div></div>
+<div class="gd-sec" id="gd-questions" tabindex="-1"><h2>Questions</h2><div>
+<h3>Why does a safeguard only lower the risk by one level?</h3>
+<p>Because safeguards fail. People approve requests by habit and allow lists have gaps. Removing a permission is stronger than guarding it.</p>
+<h3>Is a low rating a guarantee?</h3>
+<p>No. The rules cover common risks only, and the page can’t see how your agent is built.</p>
+<h3>Can two agents be safer than one?</h3>
+<p>Often, yes. If the agent that reads strangers’ text can’t reach your private data, the dangerous mix is broken.</p></div></div>
+</div>
+<!-- /guide -->
 <footer><p>Independent project, unaffiliated with any agent product. Your choices stay in this browser. Open source under MIT. <a href="https://github.com/clawdbothub/clawdbothub.github.io">Code and issues on GitHub</a></p></footer>
 <script type="module" src="app.js"></script>
 </body>
